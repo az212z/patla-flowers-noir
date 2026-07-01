@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بتلة — بوتيك ورد وتنسيقات فاخرة | الرياض</title>
+<meta name="description" content="بتلة — بوتيك ورد وتنسيقات فاخرة في الرياض. تنسيقات ورد سينمائية، صناديق وباقات وهدايا أنيقة لكل مناسبة. اطلب عبر واتساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0e1a14;
+    --bg-2:#0a140f;
+    --panel:#12241b;
+    --panel-2:#16281e;
+    --emerald:#1c3a2b;
+    --emerald-light:#5f9a78;
+    --mint:#8fc4a6;
+    --blush:#e7b9bd;
+    --blush-deep:#d99aa0;
+    --gold:#d4b878;
+    --gold-soft:#e6cf9e;
+    --cream:#f2ede4;
+    --text:#e4ede6;
+    --muted:#9db3a5;
+    --line:rgba(255,255,255,.09);
+    --shadow:0 30px 80px -30px rgba(0,0,0,.7);
+    --r:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Tajawal',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.85;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{line-height:1.35;font-weight:800}
+  .lat{font-family:'Cormorant Garamond',serif}
+  a{text-decoration:none;color:inherit}
+  img{display:block;max-width:100%}
+  .wrap{width:min(1220px,92%);margin-inline:auto}
+
+  /* Preloader */
+  #pre{position:fixed;inset:0;z-index:9999;background:var(--bg-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .5s}
+  #pre.hide{opacity:0}
+  .pre-mark{width:66px;height:66px;animation:spin 3.4s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .pre-name{font-family:'Cormorant Garamond',serif;font-size:1.5rem;letter-spacing:.4em;color:var(--gold);opacity:.9}
+
+  /* Header */
+  header{position:fixed;top:0;inset-inline:0;z-index:900;transition:.4s}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;transition:.4s}
+  header.scrolled{background:rgba(10,20,15,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  header.scrolled .nav{padding:11px 0}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-logo{width:46px;height:46px;border-radius:50%;background:var(--cream);display:grid;place-items:center;padding:6px}
+  .brand-logo img{width:100%;height:100%;object-fit:contain}
+  .brand-txt b{display:block;font-size:1.2rem;color:#fff;line-height:1}
+  .brand-txt span{font-family:'Cormorant Garamond',serif;font-size:.8rem;letter-spacing:.34em;color:var(--gold)}
+  nav.links{display:flex;align-items:center;gap:32px}
+  nav.links a{font-size:.98rem;font-weight:500;color:var(--muted);position:relative;transition:.25s}
+  nav.links a::after{content:"";position:absolute;bottom:-7px;right:0;width:0;height:1.5px;background:var(--gold);transition:.3s}
+  nav.links a:hover{color:#fff}nav.links a:hover::after{width:100%}
+  .nav-cta{border:1.5px solid var(--gold);color:var(--gold);padding:9px 22px;border-radius:100px;font-weight:700;font-size:.92rem;transition:.3s}
+  .nav-cta:hover{background:var(--gold);color:var(--bg)}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px;z-index:960}
+  .burger span{width:26px;height:2.5px;background:#fff;border-radius:3px;transition:.3s}
+  .burger.on span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  .burger.on span:nth-child(2){opacity:0}
+  .burger.on span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+  .menu{position:fixed;top:0;bottom:0;right:0;left:auto;width:74%;max-width:320px;transform:translateX(106%);transition:.35s cubic-bezier(.4,0,.2,1);background:var(--panel);z-index:950;padding:96px 32px 40px;display:flex;flex-direction:column;gap:4px;box-shadow:-20px 0 60px -30px rgba(0,0,0,.7);border-inline-start:1px solid var(--line)}
+  .menu.open{transform:translateX(0)}
+  .menu a{font-size:1.16rem;font-weight:700;padding:15px 0;border-bottom:1px solid var(--line);color:#fff}
+  .menu a:last-of-type{border:0}
+  .menu .m-cta{margin-top:20px;background:var(--gold);color:var(--bg);text-align:center;border-radius:100px}
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:.35s;z-index:940}
+  .overlay.show{opacity:1;visibility:visible}
+
+  /* HERO — full-bleed Ken Burns */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;z-index:0}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;animation:kenburns 20s ease-in-out infinite alternate;transform-origin:center}
+  @keyframes kenburns{0%{transform:scale(1.05) translate(0,0)}100%{transform:scale(1.18) translate(-2%,-2%)}}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 4%,rgba(14,26,20,.5) 42%,rgba(14,26,20,.35) 100%)}
+  .hero-bg::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(120% 80% at 80% 20%,transparent 40%,rgba(10,20,15,.6))}
+  .hero-inner{position:relative;z-index:2;width:100%;padding-bottom:74px}
+  .hero-eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);backdrop-filter:blur(6px);color:var(--gold-soft);padding:8px 18px;border-radius:100px;font-size:.84rem;font-weight:600;margin-bottom:26px}
+  .hero-eyebrow .d{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+  .hero h1{font-size:clamp(2.6rem,6.4vw,5.3rem);color:#fff;letter-spacing:-.01em;text-shadow:0 4px 40px rgba(0,0,0,.4)}
+  .hero h1 .g{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;color:var(--gold-soft)}
+  .hero h1 .b{color:var(--blush)}
+  .hero p{font-size:1.18rem;color:#dfe8e0;max-width:44ch;margin:24px 0 34px;font-weight:400}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:15px 32px;border-radius:100px;font-weight:700;font-size:1rem;transition:.3s;cursor:pointer;border:0}
+  .btn-gold{background:var(--gold);color:var(--bg);box-shadow:0 16px 40px -14px rgba(212,184,120,.55)}
+  .btn-gold:hover{transform:translateY(-3px);background:var(--gold-soft)}
+  .btn-line{background:rgba(255,255,255,.06);color:#fff;border:1px solid var(--line);backdrop-filter:blur(6px)}
+  .btn-line:hover{background:rgba(255,255,255,.12)}
+  .hero-rating{display:flex;align-items:center;gap:10px;color:#cfe0d4;font-size:.95rem}
+  .hero-rating b{color:var(--gold);font-size:1.15rem}
+  .scroll-cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:3;color:var(--muted);font-size:.78rem;display:flex;flex-direction:column;align-items:center;gap:8px;letter-spacing:.2em}
+  .scroll-cue .l{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:cue 2s ease-in-out infinite}
+  @keyframes cue{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+
+  /* Section shell */
+  .sec{padding:100px 0;position:relative}
+  .eyebrow{font-family:'Cormorant Garamond',serif;font-size:1.05rem;letter-spacing:.32em;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:14px}
+  .sec-title{font-size:clamp(2rem,4.4vw,3.1rem);color:#fff}
+  .sec-lead{color:var(--muted);font-weight:400;margin-top:14px;max-width:56ch}
+  .center{text-align:center;margin-inline:auto}
+  .center .sec-lead{margin-inline:auto}
+
+  /* Alternating showcase rows */
+  .show-row{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-bottom:70px}
+  .show-row:last-child{margin-bottom:0}
+  .show-row.flip .show-media{order:2}
+  .show-media{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/5}
+  .show-media img{width:100%;height:100%;object-fit:cover;transition:transform 1s ease}
+  .show-media:hover img{transform:scale(1.07)}
+  .show-media .idx{position:absolute;top:20px;right:20px;font-family:'Cormorant Garamond',serif;font-size:1.1rem;letter-spacing:.2em;color:var(--gold);background:rgba(10,20,15,.6);backdrop-filter:blur(6px);padding:6px 14px;border-radius:100px;border:1px solid var(--line)}
+  .show-txt .tag{display:inline-block;font-size:.8rem;font-weight:700;color:var(--emerald-light);background:var(--emerald);padding:5px 15px;border-radius:100px;margin-bottom:16px}
+  .show-txt h3{font-size:clamp(1.7rem,3.2vw,2.4rem);color:#fff;margin-bottom:14px}
+  .show-txt p{color:var(--muted);font-weight:400;margin-bottom:22px}
+  .show-txt .feats{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:26px}
+  .show-txt .feats li{display:flex;gap:12px;align-items:center;color:#cbd8ce}
+  .show-txt .feats li::before{content:"❀";color:var(--gold);font-size:.9rem}
+  .link-gold{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-weight:700;border-bottom:1.5px solid transparent;transition:.3s;padding-bottom:2px}
+  .link-gold:hover{border-color:var(--gold);gap:12px}
+
+  /* Masonry gallery */
+  .masonry{columns:3;column-gap:16px}
+  .masonry figure{break-inside:avoid;margin-bottom:16px;border-radius:16px;overflow:hidden;position:relative;box-shadow:var(--shadow)}
+  .masonry figure img{width:100%;transition:transform .8s ease}
+  .masonry figure:hover img{transform:scale(1.1)}
+  .masonry figure::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,20,15,.75),transparent 55%);opacity:0;transition:.45s}
+  .masonry figure:hover::after{opacity:1}
+  .masonry figcaption{position:absolute;bottom:16px;right:18px;color:#fff;font-weight:700;z-index:2;opacity:0;transform:translateY(10px);transition:.45s;font-size:1rem}
+  .masonry figure:hover figcaption{opacity:1;transform:none}
+
+  /* Occasions ribbon */
+  .occ-ribbon{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+  .occ-card{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:30px 24px;text-align:center;transition:.4s}
+  .occ-card:hover{transform:translateY(-6px);border-color:var(--gold);background:var(--panel-2)}
+  .occ-card .ic{font-size:2rem;margin-bottom:12px}
+  .occ-card h4{color:#fff;font-size:1.15rem;margin-bottom:6px}
+  .occ-card p{color:var(--muted);font-size:.86rem;font-weight:400}
+
+  /* Gifts split */
+  .gifts{background:linear-gradient(180deg,var(--bg),var(--bg-2))}
+  .gifts-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+  .gifts-media{border-radius:26px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:5/6;position:relative}
+  .gifts-media img{width:100%;height:100%;object-fit:cover;transition:.9s}
+  .gifts-media:hover img{transform:scale(1.05)}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .chips span{border:1px solid var(--line);background:var(--panel);color:#cbd8ce;padding:9px 18px;border-radius:100px;font-size:.9rem;font-weight:500}
+
+  /* Order */
+  .order{background:var(--bg-2)}
+  .order-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+  .order-info h2{font-size:clamp(1.9rem,4vw,2.8rem);color:#fff;margin-bottom:16px}
+  .order-info p{color:var(--muted);font-weight:400;margin-bottom:28px}
+  .steps{display:flex;flex-direction:column;gap:20px}
+  .step{display:flex;gap:16px;align-items:flex-start}
+  .step .n{width:40px;height:40px;border-radius:12px;background:var(--emerald);color:var(--gold);display:grid;place-items:center;font-weight:800;flex-shrink:0;border:1px solid var(--line)}
+  .step b{display:block;color:#fff}
+  .step span{font-size:.88rem;color:var(--muted)}
+  .form-card{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:38px;box-shadow:var(--shadow)}
+  .form-card h3{font-size:1.4rem;color:#fff;margin-bottom:6px}
+  .form-card .fsub{font-size:.9rem;color:var(--muted);margin-bottom:24px;font-weight:400}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:.86rem;font-weight:700;margin-bottom:7px;color:#cbd8ce}
+  .field input,.field select,.field textarea{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:13px;font-family:inherit;font-size:.96rem;background:var(--bg);color:#fff;transition:.25s}
+  .field input::placeholder,.field textarea::placeholder{color:#6f8577}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,184,120,.18)}
+  .field select option{background:var(--panel)}
+  .field textarea{resize:vertical;min-height:80px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .submit-btn{width:100%;background:var(--gold);color:var(--bg);padding:16px;border:0;border-radius:100px;font-family:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;transition:.3s;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}
+  .submit-btn:hover{background:var(--gold-soft);transform:translateY(-2px)}
+  .fnote{text-align:center;font-size:.8rem;color:var(--muted);margin-top:14px}
+
+  /* Sticky order bar */
+  .sticky-bar{position:fixed;bottom:0;inset-inline:0;z-index:820;background:rgba(10,20,15,.92);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:12px 0;transform:translateY(120%);transition:.4s cubic-bezier(.4,0,.2,1)}
+  .sticky-bar.show{transform:translateY(0)}
+  .sticky-in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .sticky-in .txt b{color:#fff;font-size:1.02rem;display:block;line-height:1.2}
+  .sticky-in .txt span{color:var(--muted);font-size:.82rem}
+  .sticky-in .sb-cta{background:var(--gold);color:var(--bg);padding:12px 26px;border-radius:100px;font-weight:800;font-size:.95rem;white-space:nowrap;transition:.3s}
+  .sticky-in .sb-cta:hover{background:var(--gold-soft)}
+
+  /* Footer */
+  footer{background:var(--bg-2);border-top:1px solid var(--line);padding:60px 0 26px}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:44px;margin-bottom:38px}
+  .foot-brand{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .foot-brand .lg{width:50px;height:50px;border-radius:50%;background:var(--cream);padding:7px;display:grid;place-items:center}
+  .foot-brand .lg img{width:100%;height:100%;object-fit:contain}
+  .foot-brand b{font-size:1.3rem;color:#fff}
+  .foot-brand span{font-family:'Cormorant Garamond',serif;letter-spacing:.3em;font-size:.78rem;color:var(--gold)}
+  .foot-col p{font-size:.92rem;color:var(--muted);font-weight:400;max-width:36ch}
+  .foot-col h5{color:#fff;font-size:1.05rem;margin-bottom:15px}
+  .foot-col a{display:block;color:var(--muted);font-size:.94rem;padding:5px 0;transition:.25s}
+  .foot-col a:hover{color:var(--gold);padding-inline-start:5px}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:.84rem;color:#7b9184}
+
+  .wa-float{position:fixed;bottom:26px;left:26px;z-index:830;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 34px -8px rgba(37,211,102,.6);transition:.3s;animation:wapulse 2.4s infinite}
+  .wa-float:hover{transform:scale(1.09)}
+  .wa-float svg{width:32px;height:32px;fill:#fff}
+  @keyframes wapulse{0%{box-shadow:0 12px 34px -8px rgba(37,211,102,.6),0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 12px 34px -8px rgba(37,211,102,.6),0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 12px 34px -8px rgba(37,211,102,.6),0 0 0 0 rgba(37,211,102,0)}}
+
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+
+  @media(max-width:960px){
+    .show-row{grid-template-columns:1fr;gap:30px;margin-bottom:54px}
+    .show-row.flip .show-media{order:0}
+    .show-media{max-width:460px;margin-inline:auto}
+    .masonry{columns:2}
+    .occ-ribbon{grid-template-columns:repeat(2,1fr)}
+    .gifts-grid,.order-grid{grid-template-columns:1fr;gap:36px}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:640px){
+    nav.links,.nav-cta{display:none}
+    .burger{display:flex}
+    .sec{padding:66px 0}
+    .masonry{columns:1}
+    .occ-ribbon{grid-template-columns:1fr 1fr;gap:12px}
+    .row2{grid-template-columns:1fr}
+    .form-card{padding:26px 20px}
+    .foot-grid{grid-template-columns:1fr}
+    .sticky-in .txt span{display:none}
+    .sticky-in{gap:10px}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}.reveal{opacity:1;transform:none}.hero-bg img{animation:none}}
+</style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div id="pre">
+  <div class="pre-mark">
+    <svg viewBox="0 0 100 100" fill="none" stroke="#d4b878" stroke-width="4"><g stroke-linecap="round">
+      <ellipse cx="50" cy="26" rx="7" ry="15"/><ellipse cx="50" cy="74" rx="7" ry="15"/>
+      <ellipse cx="26" cy="50" rx="15" ry="7"/><ellipse cx="74" cy="50" rx="15" ry="7"/>
+      <ellipse cx="33" cy="33" rx="7" ry="15" transform="rotate(45 33 33)"/>
+      <ellipse cx="67" cy="67" rx="7" ry="15" transform="rotate(45 67 67)"/>
+      <ellipse cx="67" cy="33" rx="7" ry="15" transform="rotate(-45 67 33)"/>
+      <ellipse cx="33" cy="67" rx="7" ry="15" transform="rotate(-45 33 67)"/>
+    </g></svg>
+  </div>
+  <div class="pre-name lat">PATLA</div>
+</div>
+
+<!-- Header -->
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#home" class="brand">
+      <span class="brand-logo"><img src="assets/img/p15.jpg" alt="شعار بتلة"></span>
+      <span class="brand-txt"><b>بتلة</b><span class="lat">PATLA</span></span>
+    </a>
+    <nav class="links">
+      <a href="#craft">التنسيقات</a>
+      <a href="#gallery">المعرض</a>
+      <a href="#occasions">المناسبات</a>
+      <a href="#gifts">الهدايا</a>
+      <a href="#order">اطلب</a>
+    </nav>
+    <a href="#order" class="nav-cta">اطلب باقتك</a>
+    <button class="burger" id="burger" aria-label="القائمة"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="overlay" id="overlay"></div>
+<nav class="menu" id="menu">
+  <a href="#craft">التنسيقات</a>
+  <a href="#gallery">المعرض</a>
+  <a href="#occasions">المناسبات</a>
+  <a href="#gifts">الهدايا</a>
+  <a href="#order">اطلب باقتك</a>
+  <a href="https://wa.me/966535050981" class="m-cta">تواصل عبر واتساب</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"><img src="assets/img/p08.jpg" alt="تنسيق ورد فاخر من بتلة"></div>
+  <div class="hero-inner">
+    <div class="wrap">
+      <span class="hero-eyebrow"><span class="d"></span> بوتيك ورد وتنسيقات فاخرة · الرياض</span>
+      <h1>حيث تُروى القصص<br><span class="g">بلغة الورد</span> و<span class="b">الضوء</span></h1>
+      <p>تنسيقاتٌ فاخرة تُصمَّم بعناية النحّات — ورودٌ طازجة، توازنٌ في الألوان، ولمسةٌ من بتلة في كل تفصيل.</p>
+      <div class="hero-actions">
+        <a href="#order" class="btn btn-gold">اطلب باقتك</a>
+        <a href="#gallery" class="btn btn-line">شاهد المعرض</a>
+        <div class="hero-rating"><b class="lat">٤٫٨</b>★ <span>على خرائط جوجل</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>SCROLL</span><span class="l"></span></div>
+</section>
+
+<!-- Craft / alternating showcase -->
+<section class="sec" id="craft">
+  <div class="wrap">
+    <div class="center" style="max-width:640px;margin-bottom:64px">
+      <span class="eyebrow">The Craft</span>
+      <h2 class="sec-title reveal">فنٌّ يُنسَّق تفصيلاً بتفصيل</h2>
+      <p class="sec-lead reveal d1">كل قطعة في بتلة تبدأ من فكرة وتنتهي بتحفة — نختار الورد، نوازن اللون، ونصمّم ليبقى الأثر.</p>
+    </div>
+
+    <div class="show-row reveal">
+      <div class="show-media"><span class="idx lat">01</span><img src="assets/img/p09.jpg" alt="تنسيق ورد طويل فاخر"></div>
+      <div class="show-txt">
+        <span class="tag">تنسيقات فاخرة</span>
+        <h3>تنسيقات المناسبات الكبرى</h3>
+        <p>تنسيقاتٌ طويلة ومهيبة تُصمَّم لتتصدّر المكان — توازنٌ بين الجربيرا والورد الجوري والأوراق الخضراء بلمسةٍ سينمائية.</p>
+        <ul class="feats"><li>ارتفاع وحضور يليق بالمناسبات الكبيرة</li><li>ألوان متناغمة تُختار بعناية</li><li>قاعدة أنيقة بتوقيع بتلة</li></ul>
+        <a href="#order" class="link-gold">اطلب تنسيقك <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a>
+      </div>
+    </div>
+
+    <div class="show-row flip reveal">
+      <div class="show-media"><span class="idx lat">02</span><img src="assets/img/p01.jpg" alt="صندوق ورد أنيق"></div>
+      <div class="show-txt">
+        <span class="tag">صناديق الورد</span>
+        <h3>صناديق تجمع الورد والهدية</h3>
+        <p>صندوقٌ راقٍ يضمّ باقة متكاملة مع لمسة تغليف مميّزة — هدية جاهزة تحمل الفخامة من أول نظرة.</p>
+        <ul class="feats"><li>ورد طازج بتنسيق متوازن</li><li>تغليف فاخر وحقيبة بتلة</li><li>مثالي للتهنئة والإهداء الرسمي</li></ul>
+        <a href="#order" class="link-gold">اطلب صندوقك <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a>
+      </div>
+    </div>
+
+    <div class="show-row reveal">
+      <div class="show-media"><span class="idx lat">03</span><img src="assets/img/p06.jpg" alt="باقة ورد ملوّنة زاهية"></div>
+      <div class="show-txt">
+        <span class="tag">باقات مميّزة</span>
+        <h3>باقاتٌ بألوانٍ تنبض بالحياة</h3>
+        <p>باقات مفعمة بالألوان الزاهية — جربيرا وورد جوري وزهور موسمية تُغلَّف بورق بتلة الوردي لتصل بأبهى صورة.</p>
+        <ul class="feats"><li>تشكيلة ألوان غنية ومبهجة</li><li>ورود طازجة يوميًا</li><li>تغليف بتوقيع بتلة</li></ul>
+        <a href="#order" class="link-gold">اطلب باقتك <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery masonry -->
+<section class="sec" id="gallery" style="background:linear-gradient(180deg,var(--bg),var(--bg-2))">
+  <div class="wrap">
+    <div class="center" style="max-width:620px;margin-bottom:52px">
+      <span class="eyebrow">Gallery</span>
+      <h2 class="sec-title reveal">معرض بتلة</h2>
+      <p class="sec-lead reveal d1">لمحاتٌ من تنسيقاتٍ وباقاتٍ صمّمناها لعملائنا بحبٍّ وذوق.</p>
+    </div>
+    <div class="masonry reveal">
+      <figure><img src="assets/img/p07.jpg" alt="باقة ورد ملوّنة"><figcaption>باقة ملوّنة</figcaption></figure>
+      <figure><img src="assets/img/p10.jpg" alt="حقيبة بتلة بالورد"><figcaption>حقيبة بتلة</figcaption></figure>
+      <figure><img src="assets/img/p04.jpg" alt="صندوق تخرّج"><figcaption>باقة تخرّج</figcaption></figure>
+      <figure><img src="assets/img/p12.jpg" alt="باقة تخرّج فاخرة"><figcaption>تشكيلة التخرّج</figcaption></figure>
+      <figure><img src="assets/img/p05.jpg" alt="باقة تخرّج أنيقة"><figcaption>باقة أنيقة</figcaption></figure>
+      <figure><img src="assets/img/p02.jpg" alt="صناديق ورد"><figcaption>صناديق ورد</figcaption></figure>
+      <figure><img src="assets/img/p11.jpg" alt="بوتيك بتلة"><figcaption>بوتيك بتلة</figcaption></figure>
+      <figure><img src="assets/img/p03.jpg" alt="صندوق تخرّج مسائي"><figcaption>لحظة تسليم</figcaption></figure>
+      <figure><img src="assets/img/p14.jpg" alt="باقة هدية أنيقة"><figcaption>باقة هدية</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Occasions -->
+<section class="sec" id="occasions">
+  <div class="wrap">
+    <div class="center" style="max-width:640px">
+      <span class="eyebrow">Occasions</span>
+      <h2 class="sec-title reveal">لكل مناسبةٍ حضور</h2>
+      <p class="sec-lead reveal d1">نصمّم لكل مناسبة تنسيقًا يليق بها ويوصل شعورك كما تتمنّى.</p>
+    </div>
+    <div class="occ-ribbon">
+      <div class="occ-card reveal d1"><div class="ic">🎓</div><h4>تخرّج</h4><p>باقات وصناديق تحتفي بالنجاح بلمسة «Senior».</p></div>
+      <div class="occ-card reveal d2"><div class="ic">🤍</div><h4>مواليد</h4><p>تنسيقات رقيقة تُبارك القدوم الجديد.</p></div>
+      <div class="occ-card reveal d3"><div class="ic">🎉</div><h4>تهنئة</h4><p>باقات «مبروك» للإنجازات والمناسبات السعيدة.</p></div>
+      <div class="occ-card reveal d4"><div class="ic">🌹</div><h4>حب</h4><p>ورودٌ وباقات رومانسية تقول ما يصعب قوله.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Gifts -->
+<section class="sec gifts" id="gifts">
+  <div class="wrap gifts-grid">
+    <div class="gifts-media reveal"><img src="assets/img/p13.jpg" alt="ركن الهدايا في بتلة"></div>
+    <div class="gifts-txt reveal d2">
+      <span class="eyebrow">Gifts & Details</span>
+      <h2 class="sec-title" style="font-size:clamp(1.8rem,3.6vw,2.6rem)">هدايا تُكمل المشهد</h2>
+      <p class="sec-lead">لا يكتمل الإهداء بالورد وحده — في ركن الهدايا نختار لك لمساتٍ أنيقة تُخلّد المناسبة وتبقى ذكرى بعد أن يذبل الورد.</p>
+      <div class="chips">
+        <span>أحرف بالاسم</span><span>لوحات تهنئة</span><span>صناديق Congratulations</span>
+        <span>تنسيقات دائمة</span><span>تغليف بتوقيع بتلة</span>
+      </div>
+      <a href="#order" class="btn btn-gold" style="margin-top:28px">أضف هدية لطلبك</a>
+    </div>
+  </div>
+</section>
+
+<!-- Order -->
+<section class="sec order" id="order">
+  <div class="wrap order-grid">
+    <div class="order-info reveal">
+      <span class="eyebrow">Order</span>
+      <h2>اطلب باقتك عبر واتساب</h2>
+      <p>عبّئ التفاصيل وسنجهّز رسالتك جاهزة — نتواصل معك لتأكيد التصميم وموعد التسليم داخل الرياض.</p>
+      <div class="steps">
+        <div class="step"><span class="n lat">1</span><div><b>اختر التفاصيل</b><span>نوع الطلب، المناسبة، وموعد التسليم</span></div></div>
+        <div class="step"><span class="n lat">2</span><div><b>أرسل عبر واتساب</b><span>تصلنا رسالتك جاهزة بضغطة زر</span></div></div>
+        <div class="step"><span class="n lat">3</span><div><b>نصمّم ونوصّل</b><span>نجهّز الباقة ونوصلها في وقتها</span></div></div>
+      </div>
+    </div>
+    <div class="form-card reveal d2">
+      <h3>اطلب باقتك 🌸</h3>
+      <p class="fsub">نجهّز طلبك على واتساب مباشرة بعد التعبئة.</p>
+      <form id="orderForm">
+        <div class="field"><label for="name">الاسم</label><input type="text" id="name" placeholder="اسمك الكريم" required></div>
+        <div class="field"><label for="type">نوع الطلب</label>
+          <select id="type" required>
+            <option value="" disabled selected>اختر نوع الطلب</option>
+            <option>باقة ورد</option><option>صندوق ورد</option><option>تنسيق مناسبة</option><option>هدية</option><option>طلب خاص</option>
+          </select>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="occ">المناسبة</label><input type="text" id="occ" placeholder="تخرّج، مولود، تهنئة…"></div>
+          <div class="field"><label for="date">تاريخ التسليم</label><input type="date" id="date"></div>
+        </div>
+        <div class="field"><label for="notes">ملاحظات</label><textarea id="notes" placeholder="الألوان المفضّلة، رسالة الكرت، عنوان التوصيل…"></textarea></div>
+        <button type="submit" class="submit-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-1.5-.8-2.5-1.4-3.6-3.1-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.4.2-.6.2-1.2.2-1.4-.1-.1-.3-.2-.5-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20z"/></svg>
+          إرسال الطلب عبر واتساب
+        </button>
+        <p class="fnote">بالضغط سيُفتح واتساب برسالتك جاهزة — لن نرسل شيئًا دون علمك.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="foot-brand">
+          <span class="lg"><img src="assets/img/p15.jpg" alt="شعار بتلة"></span>
+          <div><b>بتلة</b><br><span class="lat">PATLA · RIYADH</span></div>
+        </div>
+        <p>بوتيك ورد وتنسيقات فاخرة في الرياض. نصمّم لكل مناسبة تنسيقًا يليق بها ويبقى في الذاكرة.</p>
+      </div>
+      <div class="foot-col">
+        <h5>الأقسام</h5>
+        <a href="#craft">التنسيقات</a><a href="#gallery">المعرض</a><a href="#occasions">المناسبات</a><a href="#gifts">الهدايا</a>
+      </div>
+      <div class="foot-col">
+        <h5>تواصل معنا</h5>
+        <a href="https://wa.me/966535050981">واتساب · 966535050981+</a>
+        <a href="#order">اطلب باقتك</a>
+        <a href="#home">الرياض، المملكة العربية السعودية</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span class="lat">2026</span> بتلة · جميع الحقوق محفوظة</span>
+      <span>ورودٌ تُروى بها القصص 🌿</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Sticky order bar -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="wrap sticky-in">
+    <div class="txt"><b>جاهز لطلب باقتك؟ 🌸</b><span>نجهّزها ونوصّلها داخل الرياض</span></div>
+    <a href="#order" class="sb-cta">اطلب الآن</a>
+  </div>
+</div>
+
+<!-- WhatsApp -->
+<a class="wa-float" href="https://wa.me/966535050981" aria-label="واتساب" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-1.5-.8-2.5-1.4-3.6-3.1-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.4.2-.6.2-1.2.2-1.4-.1-.1-.3-.2-.5-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20z"/></svg>
+</a>
+
+<script>
+(function(){
+  var WA="966535050981";
+
+  window.addEventListener('load',function(){
+    var p=document.getElementById('pre');
+    setTimeout(function(){p.classList.add('hide');setTimeout(function(){p.style.display='none';},550);},350);
+  });
+
+  var hdr=document.getElementById('hdr'),bar=document.getElementById('stickyBar');
+  function onScroll(){
+    var y=window.scrollY;
+    hdr.classList.toggle('scrolled',y>40);
+    bar.classList.toggle('show',y>window.innerHeight*0.9);
+  }
+  window.addEventListener('scroll',onScroll);onScroll();
+
+  var burger=document.getElementById('burger'),menu=document.getElementById('menu'),ov=document.getElementById('overlay');
+  function toggle(open){burger.classList.toggle('on',open);menu.classList.toggle('open',open);ov.classList.toggle('show',open);document.body.style.overflow=open?'hidden':'';}
+  burger.addEventListener('click',function(){toggle(!menu.classList.contains('open'));});
+  ov.addEventListener('click',function(){toggle(false);});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){toggle(false);});});
+
+  var revs=[].slice.call(document.querySelectorAll('.reveal'));
+  function show(el){el.classList.add('in');}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});},{threshold:.1,rootMargin:'0px 0px -8% 0px'});
+    revs.forEach(function(el){io.observe(el);});
+  } else {revs.forEach(show);}
+  function safety(){var h=window.innerHeight;revs.forEach(function(el){if(!el.classList.contains('in')){var r=el.getBoundingClientRect();if(r.top<h*0.94){show(el);}}});}
+  window.addEventListener('scroll',safety);window.addEventListener('resize',safety);setTimeout(safety,400);
+
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var id=a.getAttribute('href');if(id.length<2)return;
+      var t=document.querySelector(id);if(!t)return;
+      e.preventDefault();
+      t.querySelectorAll('.reveal').forEach(show);if(t.classList.contains('reveal'))show(t);
+      var y=t.getBoundingClientRect().top+window.scrollY-70;
+      window.scrollTo({top:y,behavior:'smooth'});
+    });
+  });
+
+  var form=document.getElementById('orderForm');
+  document.querySelectorAll('#order .reveal').forEach(show);
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('name').value.trim();
+    var type=document.getElementById('type').value;
+    var occ=document.getElementById('occ').value.trim();
+    var date=document.getElementById('date').value;
+    var notes=document.getElementById('notes').value.trim();
+    var m="🌸 طلب جديد من موقع بتلة\n\n";
+    m+="• الاسم: "+(name||"—")+"\n";
+    m+="• نوع الطلب: "+(type||"—")+"\n";
+    if(occ)m+="• المناسبة: "+occ+"\n";
+    if(date)m+="• تاريخ التسليم: "+date+"\n";
+    if(notes)m+="• ملاحظات: "+notes+"\n";
+    m+="\nأتطلّع لتنسيق باقتي معكم 💐";
+    window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(m),"_blank");
+  });
+})();
+</script>
+</body>
+</html>
